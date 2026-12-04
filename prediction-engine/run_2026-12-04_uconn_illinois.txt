@@ -1,0 +1,29 @@
+Possessions 71.7 | fundamentals ILL 83.5 - UConn 76.7 (margin +6.7, total 160.2)
+Market      ILL by 5.0, total 161.5 | no-vig ILL ML 0.669
+BLENDED     ILL 83.3 - UConn 77.7 (margin +5.6, total 161.1)
+
+market                                   raw P  final P   fair
+Illinois team total Over 72.5            0.862    0.862   -623
+Under 177.5 (alt)                        0.840    0.839   -520
+Over 145.5 (alt)                         0.827    0.829   -484
+UConn +15.5 (alt cushion)                0.817    0.819   -453
+Illinois team total Over 75.5            0.785    0.784   -363
+UConn +13.5 (alt cushion)                0.764    0.767   -330
+Under 172.5 (alt)                        0.756    0.754   -307
+Over 150.5 (alt)                         0.739    0.741   -286
+UConn +11.5 (alt cushion)                0.706    0.709   -244
+Illinois ML                              0.693    0.688   -221
+UConn +9.5 (alt cushion)                 0.640    0.644   -181
+Final margin within 10 either way        0.578    0.562   -128
+Illinois -4.5                            0.538    0.534   -115
+Under 162.5                              0.535    0.533   -114
+Over 160.5                               0.513    0.515   -106
+UConn +5.5                               0.498    0.502   -101
+Illinois -5.5                            0.502    0.498   +101
+Under 160.5                              0.487    0.485   +106
+Over 162.5                               0.465    0.467   +114
+UConn +4.5                               0.462    0.466   +115
+UConn ML                                 0.307    0.312   +221
+
+Point forecast: Illinois 83, UConn 78
+Margin 80% band: ILL -8.5 to +19.7

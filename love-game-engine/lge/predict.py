@@ -1,6 +1,8 @@
 """Pregame prediction for one game with the v1 architecture chosen by the walk-forward evidence:
 
-  win prob   = stacked ensemble: logit(no-vig market) + component deviations (Elo, Kalman, EPA),
+  win prob   = recalibrated no-vig market (logit refit on all prior games). The component stack
+               is still computed and reported, but the ablation showed it adds nothing out of sample.
+  stack      = stacked ensemble: logit(no-vig market) + component deviations (Elo, Kalman, EPA),
                L2 logistic fit on every game BEFORE this one. Learned weights replace the old fixed
                65/35 blend + 20% shrink, which the backtest showed is worse than the market alone.
   margin     = linear blend learned walk-forward (market + Kalman + Elo).
@@ -40,6 +42,9 @@ def predict_game(F: pd.DataFrame, game_id: str, n_boot_min=150):
     m, mu, sd = _fit_stack(tr)
     x = np.r_[logit(np.array([g.p_mkt]))[0], g[DEV_FEATS].astype(float).fillna(0).values]
     p_stack = float(m.predict_proba(((x - mu) / sd)[None])[0, 1])
+    # FINAL win prob = recalibrated market (ablation winner: Brier 0.21059 vs stack 0.21084 vs raw 0.2106)
+    rc = LogisticRegression(C=1e6, max_iter=1000).fit(logit(tr.p_mkt.values)[:, None], (tr.result > 0).astype(int))
+    p_final = float(rc.predict_proba(np.array([[logit(np.array([g.p_mkt]))[0]]]))[0, 1])
     coefs = dict(zip(["logit_market"] + DEV_FEATS, (m.coef_[0] / sd).round(4)))
     # --- margin blend
     lr = LinearRegression().fit(tr[["spr", "kal_margin", "elo_margin"]].values, tr.result.values)
@@ -63,8 +68,8 @@ def predict_game(F: pd.DataFrame, game_id: str, n_boot_min=150):
     def add(mkt, p, kind):
         board.append(dict(market=mkt, p=round(float(p), 4), fair=american(p), kind=kind))
     H, A = g.home_team, g.away_team
-    add(f"{H} ML", p_stack, "side")
-    add(f"{A} ML", 1 - p_stack, "side")
+    add(f"{H} ML", p_final, "side")
+    add(f"{A} ML", 1 - p_final, "side")
     for k in [g.spr - 10, g.spr - 7, g.spr - 3, g.spr]:
         add(f"{H} {-k:+.1f}", p_margin_gt(k), "spread")
     for k in [g.spr, g.spr + 4, g.spr + 7, g.spr + 10, g.spr + 13]:
@@ -90,13 +95,13 @@ def predict_game(F: pd.DataFrame, game_id: str, n_boot_min=150):
         market_hist_n=int(len(hist_same)),
         market_hist_pred=round(float(hist_same.p_mkt.mean()), 4),
         market_hist_actual=round(float((hist_same.result > 0).mean()), 4),
-        win_prob_80_band=[round(float(np.clip(p_stack - 1.2816 * np.sqrt(p_stack * (1 - p_stack) / max(len(hist_same), 1)) - 0.02, 0, 1)), 3),
-                          round(float(np.clip(p_stack + 1.2816 * np.sqrt(p_stack * (1 - p_stack) / max(len(hist_same), 1)) + 0.02, 0, 1)), 3)],
+        win_prob_80_band=[round(float(np.clip(p_final - 1.2816 * np.sqrt(p_final * (1 - p_final) / max(len(hist_same), 1)) - 0.02, 0, 1)), 3),
+                          round(float(np.clip(p_final + 1.2816 * np.sqrt(p_final * (1 - p_final) / max(len(hist_same), 1)) + 0.02, 0, 1)), 3)],
         residual_pool_n=int(len(sel)), flags=flags)
     return dict(game_id=game_id, home=H, away=A, kickoff=f"{g.gameday.date()} {g.gametime} ET",
                 market=dict(spread_home=float(g.spr), total=total, ml_home=g.home_moneyline, ml_away=g.away_moneyline,
                             p_home_novig=round(float(g.p_mkt), 4)),
-                ensemble=dict(p_home=round(p_stack, 4), margin_home=round(margin, 2), total=round(total, 2),
+                ensemble=dict(p_home=round(p_final, 4), p_home_component_stack=round(p_stack, 4), recal=dict(a=round(float(rc.intercept_[0]), 4), b=round(float(rc.coef_[0, 0]), 4)), margin_home=round(margin, 2), total=round(total, 2),
                               proj_score=f"{H} {hs_mu:.1f} - {A} {as_mu:.1f}", stack_coefs_per_unit=coefs,
                               margin_weights=dict(market=round(lr.coef_[0], 3), kalman=round(lr.coef_[1], 3),
                                                   elo=round(lr.coef_[2], 3), intercept=round(lr.intercept_, 3))),

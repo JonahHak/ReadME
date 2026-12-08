@@ -1,0 +1,264 @@
+<meta name='dash-one-writer'>
+<meta name='dash-form' content='dashboard'>
+<style>
+.lg { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.lg-lede { font-size: var(--cds-font-size-heading); line-height: 1.4; margin: 0; max-width: 60em; }
+.lg-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0; }
+.lg-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md); }
+.lg-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.lg-tile-label { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.lg-tile-num { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin-top: var(--cds-gap-xs); }
+.lg-tile-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin-top: var(--cds-gap-xs); }
+.lg h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.lg-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-lg); }
+.lg-chart { position: relative; min-height: 220px; width: 100%; }
+.lg-chart svg { display: block; width: 100%; }
+.lg-chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+.lg-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg); white-space: nowrap; z-index: 2; }
+.lg-tw { overflow-x: auto; }
+.lg table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.lg th, .lg td { text-align: left; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.lg th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+.lg td.n, .lg th.n { text-align: right; }
+.lg-good { color: var(--color-ok); } .lg-bad { color: var(--color-bad); }
+.lg details summary { cursor: pointer; color: var(--color-fg-muted); }
+.lg details p, .lg details li { font-size: var(--cds-font-size-caption); line-height: 1.5; max-width: 60em; }
+</style>
+
+<div class='lg'>
+  <section id='tonight'>
+    <p class='lg-lede'>Love Game Engine v1.1 gives Seattle a <b data-draw='p11' class='dash-skeleton' data-source='tonight' data-field='p_sea' data-where='version=v1.1 primary'>—</b> chance to beat Dallas, projecting SEA by <b data-draw='m11' class='dash-skeleton' data-source='tonight' data-field='margin' data-where='version=v1.1 primary'>—</b>. The market makes Seattle <b data-draw='pmk' class='dash-skeleton' data-source='tonight' data-field='p_sea' data-where='version=Market (no-vig)'>—</b>, so there's no edge on the side or the total.</p>
+    <p class='lg-sub'>Cowboys @ Seahawks · Monday Night Football · Dec 7, 2026, 8:15 PM ET · Lumen Field. Every prediction below was logged before kickoff. For modeling only, not betting advice (21+, 1-800-GAMBLER).</p>
+  </section>
+
+  <div class='lg-tiles'>
+    <div class='lg-card' id='tile-v11'><div class='lg-tile-label'>v1.1 · SEA win probability</div><div class='lg-tile-num dash-skeleton' data-draw='t_p11' data-source='tonight' data-field='p_sea' data-where='version=v1.1 primary'>—</div><div class='lg-tile-note'>Recalibrated market, logged 20:10 ET</div></div>
+    <div class='lg-card' id='tile-margin'><div class='lg-tile-label'>v1.1 · projected margin</div><div class='lg-tile-num dash-skeleton' data-draw='t_m11' data-source='tonight' data-field='margin' data-where='version=v1.1 primary'>—</div><div class='lg-tile-note'>Seattle points, learned blend</div></div>
+    <div class='lg-card' id='tile-total'><div class='lg-tile-label'>v1.1 · projected total</div><div class='lg-tile-num dash-skeleton' data-draw='t_t11' data-source='tonight' data-field='total' data-where='version=v1.1 primary'>—</div><div class='lg-tile-note'>Market total; no model beat it</div></div>
+    <div class='lg-card' id='tile-v0'><div class='lg-tile-label'>v0 house rules · SEA win</div><div class='lg-tile-num dash-skeleton' data-draw='t_p0' data-source='tonight' data-field='p_sea' data-where='version=v0 house rules'>—</div><div class='lg-tile-note'>65/35 blend + 20% shrink, 19:59 ET</div></div>
+  </div>
+
+  <div class='lg-grid2'>
+    <div class='lg-card' id='versions'>
+      <h2>Tonight's predictions, every version</h2>
+      <div class='lg-tw'><table data-source='tonight' data-row-key='version'>
+        <thead><tr><th data-field='version'>Version</th><th data-field='logged_et'>Logged (ET)</th><th class='n' data-field='p_sea'>SEA win</th><th class='n' data-field='margin'>SEA margin</th><th class='n' data-field='total'>Total</th><th data-field='record'>Record</th></tr></thead>
+        <tbody data-draw='versions_body'></tbody>
+      </table></div>
+    </div>
+    <div class='lg-card' id='components'>
+      <h2>What each component says (SEA margin)</h2>
+      <p class='lg-sub'>Pregame ratings using only games before tonight. v0's fundamentals input was the season-to-date ridge.</p>
+      <div class='lg-chart' data-draw='comp_chart' data-source='components'></div>
+    </div>
+  </div>
+
+  <div class='lg-card' id='board'>
+    <h2>Probability board (v1.1, empirical simulation)</h2>
+    <p class='lg-sub'>Fair prices only. No line was DK-verified in this run. The main side and total sit near 50%, so it's no edge, probability only.</p>
+    <div class='lg-tw'><table data-source='board' data-row-key='market'>
+      <thead><tr><th data-field='market'>Market</th><th data-field='kind'>Type</th><th class='n' data-field='p'>Probability</th><th class='n' data-field='fair'>Fair price</th></tr></thead>
+      <tbody data-draw='board_body'></tbody>
+    </table></div>
+  </div>
+
+  <div class='lg-grid2'>
+    <div class='lg-card' id='backtest-win'>
+      <h2>Win probability vs the market, 2010–2026</h2>
+      <p class='lg-sub'>Change in Brier score against the closing no-vig moneyline over 4,555 unseen games, with 95% block-bootstrap intervals. Left of zero beats the market.</p>
+      <div class='lg-chart' data-draw='bt_chart' data-source='backtest' style='min-height:320px'></div>
+    </div>
+    <div class='lg-card' id='calibration'>
+      <h2>Calibration: said vs hit</h2>
+      <p class='lg-sub'>The favorite's probability, bucketed. The 0.65–0.75 bucket went 48% in the logged picks. Market-anchored, it hits <b data-draw='cal_mid' data-source='calibration' data-field='hit' data-where='bucket=(0.65, 0.75]'>—</b>.</p>
+      <div class='lg-chart' data-draw='cal_chart' data-source='calibration'></div>
+    </div>
+  </div>
+
+  <div class='lg-card' id='seasons'>
+    <h2>Is the component stack better than the market? Season by season</h2>
+    <p class='lg-sub'>Stack Brier minus market Brier. Below zero means the stack was better that season. It wins <b data-draw='season_wins' data-source='seasons_better'>—</b> of 17 seasons, which is no better than a coin flip.</p>
+    <div class='lg-chart' data-draw='season_chart' data-source='seasons'></div>
+  </div>
+
+  <div class='lg-grid2'>
+    <div class='lg-card' id='spread-total'>
+      <h2>Against the closing spread and total</h2>
+      <p class='lg-sub'>A coin flip scores 0.2500. Nothing beats it.</p>
+      <div class='lg-tw'><table data-source='backtest' data-row-key='model'>
+        <thead><tr><th data-field='model'>Model</th><th data-field='target'>Target</th><th class='n' data-field='n'>Games</th><th class='n' data-field='brier'>Brier</th><th class='n' data-field='acc'>Accuracy</th></tr></thead>
+        <tbody data-draw='ats_body'></tbody>
+      </table></div>
+    </div>
+    <div class='lg-card' id='gates'>
+      <h2>Pre-registered 'edge' gates vs the close</h2>
+      <p class='lg-sub'>Breakeven at −110 is 52.4%. v0's own gate is the ridge rows.</p>
+      <div class='lg-tw'><table data-source='gates' data-row-key='component,gate'>
+        <thead><tr><th data-field='component'>Component</th><th class='n' data-field='gate'>Gate (pts)</th><th class='n' data-field='wins'>Wins</th><th class='n' data-field='n'>Bets</th><th class='n' data-field='rate'>Cover rate</th><th class='n' data-field='p_vs_breakeven_5238'>p vs breakeven</th></tr></thead>
+        <tbody data-draw='gates_body'></tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div class='lg-grid2'>
+    <div class='lg-card' id='sim'>
+      <h2>Simulation engine: alt lines and team totals</h2>
+      <p class='lg-sub'>Expected calibration error (lower is better) and the 70–90% 'cushion zone', predicted vs actual.</p>
+      <div class='lg-tw'><table data-source='sim' data-row-key='sim,market'>
+        <thead><tr><th data-field='sim'>Distribution</th><th data-field='market'>Market</th><th class='n' data-field='ece'>ECE</th><th class='n' data-field='cushion_zone_pred'>Cushion said</th><th class='n' data-field='cushion_zone_hit'>Cushion hit</th></tr></thead>
+        <tbody data-draw='sim_body'></tbody>
+      </table></div>
+    </div>
+    <div class='lg-card' id='live'>
+      <h2>Live win-probability model, 2024–26 holdout</h2>
+      <p class='lg-sub'>Benchmarked against nflfastR's spread-aware model on the same plays.</p>
+      <div class='lg-tw'><table data-source='live' data-row-key='model,segment'>
+        <thead><tr><th data-field='model'>Model</th><th data-field='segment'>Segment</th><th class='n' data-field='n'>Plays</th><th class='n' data-field='brier'>Brier</th><th class='n' data-field='ece'>ECE</th></tr></thead>
+        <tbody data-draw='live_body'></tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <details id='method'>
+    <summary>How the engine works and what changed from v0</summary>
+    <ul>
+      <li>Components (all leak-free, walk-forward): Elo with margin of victory, a Bayesian Kalman filter on offense and defense points, a Kalman filter on play-by-play EPA, v0's season-to-date ridge, context (rest, wind, cold, roof, primetime, division, QB change) and patterns (8-game ATS record, win streak).</li>
+      <li>Final win probability is the logistic-recalibrated no-vig market. In the ablation it beat the component stack (Brier 0.21059 vs 0.21084), so components don't move the number. They feed the reliability engine (disagreement, flags) and the margin blend (market 0.98, Elo 0.16).</li>
+      <li>v0's fixed 65/35 blend with a 20% shrink scored worse than the market alone (Brier +0.0018, interval excludes zero) and had 2.3× the calibration error. Its 1.5-point 'edge' gate covered exactly 50.0% over 2,546 games.</li>
+      <li>Alt lines and team totals come from an empirical residual simulator conditioned on similar spreads and totals, which captures the key numbers 3, 7 and 10.</li>
+      <li>Every prediction goes into an append-only, SHA-256 hash-chained ledger, and grades are appended after games. Code and data are in love-game-engine/ on branch claude/relaxed-hamilton-69uz0q.</li>
+      <li>Data: nflverse games with closing lines, and play-by-play 2006–2026 through Week 13. Tonight's market is search-reported (DK via NBC Sports, SI and Cleatz).</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+window.LG = {
+  pct: d3.format('.1%'), f4: d3.format('.4f'), f3: d3.format('.3f'), int: d3.format(','),
+  row(id, k, v) { const d = dash.data(id); return d.status === 'ok' ? d.data.find(r => String(r[k]) === v) : null; },
+  unskel(el) { el.classList.remove('dash-skeleton'); },
+  signed(v) { return (v > 0 ? '+' : '') + d3.format('.1f')(v); },
+  american(v) { return (v > 0 ? '+' : '') + v; },
+  tip(el) {
+    let t = el.querySelector('.lg-tip');
+    if (!t) { t = document.createElement('div'); t.className = 'lg-tip'; t.hidden = true; el.appendChild(t); }
+    return {
+      show(ev, text) { const b = el.getBoundingClientRect(); t.textContent = text; t.hidden = false;
+        const x = Math.min(ev.clientX - b.left + 10, b.width - t.offsetWidth - 4); t.style.left = Math.max(0, x) + 'px'; t.style.top = (ev.clientY - b.top - 30) + 'px'; },
+      hide() { t.hidden = true; }
+    };
+  },
+  table(tbody, id, cols, keep, keyOf) {
+    const d = dash.data(id);
+    if (d.status !== 'ok') { tbody.replaceChildren(); if (d.status === 'error') { const tr = tbody.insertRow(); const td = tr.insertCell(); td.colSpan = cols.length; td.textContent = 'This table failed to load.'; } return; }
+    const rows = keep ? d.data.filter(keep) : d.data;
+    tbody.replaceChildren(...rows.map(r => { const tr = document.createElement('tr'); if (keyOf) tr.dataset.key = keyOf(r);
+      cols.forEach(([f, fmt, cls]) => { const td = tr.insertCell(); td.textContent = r[f] == null ? '—' : (fmt ? fmt(r[f], r) : r[f]); if (cls) td.className = typeof cls === 'function' ? cls(r) : cls; }); return tr; }));
+  }
+};
+</script>
+
+<script>
+dash.calc('seasons_better', { title: 'Seasons where the stack beat the market', description: 'Count of seasons with stack Brier below market Brier.',
+  inputs: ['seasons'], fn: (seasons) => seasons.filter(s => Number(s.stack_minus_market) < 0).length });
+
+const tonightNum = (field, ver, fmt) => (el) => { const r = LG.row('tonight', 'version', ver); if (!r) { el.textContent = '—'; if (dash.data('tonight').status !== 'loading') LG.unskel(el); return; } LG.unskel(el); el.textContent = fmt(r[field]); };
+dash.draw('p11', tonightNum('p_sea', 'v1.1 primary', LG.pct));
+dash.draw('m11', tonightNum('margin', 'v1.1 primary', v => d3.format('.1f')(v)));
+dash.draw('pmk', tonightNum('p_sea', 'Market (no-vig)', LG.pct));
+dash.draw('t_p11', tonightNum('p_sea', 'v1.1 primary', LG.pct));
+dash.draw('t_m11', tonightNum('margin', 'v1.1 primary', LG.signed));
+dash.draw('t_t11', tonightNum('total', 'v1.1 primary', v => d3.format('.1f')(v)));
+dash.draw('t_p0', tonightNum('p_sea', 'v0 house rules', LG.pct));
+dash.draw('cal_mid', (el) => { const r = LG.row('calibration', 'bucket', '(0.65, 0.75]'); el.textContent = r ? LG.pct(r.hit) : '—'; });
+dash.draw('season_wins', (el) => { const c = dash.data('seasons_better'); el.textContent = c.status === 'ok' ? c.data : '—'; });
+
+dash.draw('versions_body', (tb) => LG.table(tb, 'tonight', [['version'], ['logged_et'], ['p_sea', LG.pct, 'n'], ['margin', LG.signed, 'n'], ['total', v => d3.format('.1f')(v), 'n'], ['record']]));
+dash.draw('board_body', (tb) => LG.table(tb, 'board', [['market'], ['kind', v => v.replace('_', ' ')], ['p', LG.pct, 'n'], ['fair', LG.american, 'n']], r => r.p >= 0.3));
+dash.draw('ats_body', (tb) => LG.table(tb, 'backtest', [['model'], ['target'], ['n', LG.int, 'n'], ['brier', LG.f4, r => 'n ' + (r.brier > 0.2502 ? 'lg-bad' : '')], ['acc', LG.pct, 'n']], r => r.target !== 'win', r => r.model));
+dash.draw('gates_body', (tb) => LG.table(tb, 'gates', [['component', v => v.replace('_margin', '')], ['gate', null, 'n'], ['wins', LG.int, 'n'], ['n', LG.int, 'n'], ['rate', LG.pct, r => 'n ' + (r.rate >= 0.5238 ? 'lg-good' : '')], ['p_vs_breakeven_5238', LG.f3, 'n']], null, r => `${r.component},${r.gate}`));
+dash.draw('sim_body', (tb) => LG.table(tb, 'sim', [['sim', v => ({ normal: 'Normal (v0)', empirical: 'Empirical', emp_bucket: 'Empirical, conditioned (v1)' })[v] || v], ['market', v => v.replace('_', ' ')], ['ece', LG.f3, 'n'], ['cushion_zone_pred', LG.pct, 'n'], ['cushion_zone_hit', LG.pct, 'n']], null, r => `${r.sim},${r.market}`));
+dash.draw('live_body', (tb) => LG.table(tb, 'live', [['model'], ['segment'], ['n', LG.int, 'n'], ['brier', LG.f4, 'n'], ['ece', LG.f4, 'n']], null, r => `${r.model},${r.segment}`));
+</script>
+
+<script>
+const lgFail = (el, d) => { el.replaceChildren(); el.textContent = d.status === 'error' ? 'This chart failed to load.' : ''; };
+const lgAxis = g => g.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)');
+
+dash.draw('comp_chart', (el) => {
+  const d = dash.data('components');
+  if (d.status !== 'ok') return lgFail(el, d);
+  el.replaceChildren();
+  const rows = d.data.filter(r => r.sea_margin != null), W = el.clientWidth || 320, bh = 30, H = rows.length * bh + 24;
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Seattle projected margin by component');
+  const names = svg.append('g').selectAll('text').data(rows).join('text').attr('x', 0).attr('y', (r, i) => i * bh + 19).text(r => r.component);
+  const left = d3.max(names.nodes(), n => n.getComputedTextLength()) + 10;
+  const x = d3.scaleLinear().domain([0, d3.max(rows, r => r.sea_margin) * 1.15]).range([left, W - 40]);
+  const tip = LG.tip(el);
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', x(0)).attr('y', (r, i) => i * bh + 6).attr('height', bh - 12)
+    .attr('width', r => Math.max(0, x(r.sea_margin) - x(0))).style('fill', r => r.component === 'market' ? dash.colors[0] : (r.component === 'ridge_std' ? 'var(--cds-chart-muted)' : dash.colors[1]))
+    .on('pointermove', (ev, r) => tip.show(ev, `${r.component}: SEA by ${d3.format('.2f')(r.sea_margin)}`)).on('pointerleave', tip.hide);
+  svg.append('g').selectAll('text').data(rows).join('text').attr('x', r => x(r.sea_margin) + 4).attr('y', (r, i) => i * bh + 19).text(r => LG.signed(r.sea_margin));
+});
+
+dash.draw('bt_chart', (el) => {
+  const d = dash.data('backtest');
+  if (d.status !== 'ok') return lgFail(el, d);
+  el.replaceChildren();
+  const rows = d.data.filter(r => r.target === 'win' && r.d_brier_vs_ref != null && r.ci_lo != null).sort((a, b) => a.d_brier_vs_ref - b.d_brier_vs_ref);
+  const W = el.clientWidth || 320, bh = 26, H = rows.length * bh + 40;
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Brier score change versus market for each model, with confidence intervals');
+  const names = svg.append('g').selectAll('text').data(rows).join('text').attr('x', 0).attr('y', (r, i) => i * bh + 16).text(r => r.model);
+  const left = d3.max(names.nodes(), n => n.getComputedTextLength()) + 12;
+  const x = d3.scaleLinear().domain([Math.min(-0.002, d3.min(rows, r => r.ci_lo)), d3.max(rows, r => r.ci_hi) * 1.05]).range([left, W - 12]).nice();
+  svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', H - 28).style('stroke', 'var(--cds-chart-reference)');
+  const tip = LG.tip(el);
+  const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r, i) => `translate(0,${i * bh + 12})`);
+  const col = r => r.ci_lo > 0 ? 'var(--cds-chart-status-critical)' : dash.colors[0];
+  g.append('line').attr('x1', r => x(r.ci_lo)).attr('x2', r => x(r.ci_hi)).style('stroke', col).style('stroke-width', 2);
+  g.append('circle').attr('cx', r => x(r.d_brier_vs_ref)).attr('r', 4).style('fill', col)
+    .on('pointermove', (ev, r) => tip.show(ev, `${r.model}: ${d3.format('+.4f')(r.d_brier_vs_ref)} [${d3.format('+.4f')(r.ci_lo)}, ${d3.format('+.4f')(r.ci_hi)}]`)).on('pointerleave', tip.hide);
+  svg.append('g').attr('transform', `translate(0,${H - 26})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - left) / 90))).tickFormat(d3.format('+.3f'))).call(lgAxis);
+});
+
+dash.draw('cal_chart', (el) => {
+  const d = dash.data('calibration');
+  if (d.status !== 'ok') return lgFail(el, d);
+  el.replaceChildren();
+  const rows = d.data, W = el.clientWidth || 320, H = 240, m = { l: 40, r: 12, t: 10, b: 30 };
+  const s = d3.scaleLinear().domain([0.5, 0.95]);
+  const x = s.copy().range([m.l, W - m.r]), y = s.copy().range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Predicted versus actual win rate by probability bucket, model and market');
+  svg.append('line').attr('x1', x(0.5)).attr('y1', y(0.5)).attr('x2', x(0.95)).attr('y2', y(0.95)).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+  const tip = LG.tip(el);
+  [['said', 'hit', 0, 'v1 stack', 'n'], ['said_mkt', 'hit_mkt', 1, 'market', 'n_mkt']].forEach(([a, b, c, lab, nn]) => {
+    svg.append('path').datum(rows).attr('d', d3.line().x(r => x(r[a])).y(r => y(r[b]))).style('fill', 'none').style('stroke', dash.colors[c]).style('stroke-width', 1.5);
+    svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', r => x(r[a])).attr('cy', r => y(r[b])).attr('r', 4).style('fill', dash.colors[c])
+      .on('pointermove', (ev, r) => tip.show(ev, `${lab} ${r.bucket}: said ${LG.pct(r[a])}, hit ${LG.pct(r[b])} (n=${r[nn]})`)).on('pointerleave', tip.hide);
+  });
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(5).tickFormat(d3.format('.0%'))).call(lgAxis);
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('.0%'))).call(lgAxis);
+  const lg = svg.append('g').attr('transform', `translate(${m.l + 8},${m.t + 6})`);
+  ['v1 stack', 'market'].forEach((t, i) => { lg.append('circle').attr('cx', 0).attr('cy', i * 16).attr('r', 4).style('fill', dash.colors[i]); lg.append('text').attr('x', 8).attr('y', i * 16 + 4).text(t); });
+});
+
+dash.draw('season_chart', (el) => {
+  const d = dash.data('seasons');
+  if (d.status !== 'ok') return lgFail(el, d);
+  el.replaceChildren();
+  const rows = d.data, W = el.clientWidth || 320, H = 220, m = { l: 52, r: 8, t: 10, b: 26 };
+  const x = d3.scaleBand().domain(rows.map(r => String(r.season))).range([m.l, W - m.r]).padding(0.2);
+  const ext = d3.max(rows, r => Math.abs(r.stack_minus_market)) * 1.1;
+  const y = d3.scaleLinear().domain([-ext, ext]).range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Stack minus market Brier score by season');
+  const tip = LG.tip(el);
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', r => x(String(r.season))).attr('width', x.bandwidth())
+    .attr('y', r => y(Math.max(0, r.stack_minus_market))).attr('height', r => Math.abs(y(r.stack_minus_market) - y(0)))
+    .style('fill', r => r.stack_minus_market < 0 ? dash.colors[0] : 'var(--cds-chart-muted)')
+    .on('pointermove', (ev, r) => tip.show(ev, `${r.season}: ${d3.format('+.4f')(r.stack_minus_market)} (market ${LG.f4(r.market)}, stack ${LG.f4(r.stack)})`)).on('pointerleave', tip.hide);
+  svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--cds-chart-reference)');
+  const every = Math.ceil(rows.length / Math.max(2, Math.floor((W - m.l) / 44)));
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(x.domain().filter((v, i) => i % every === 0))).call(lgAxis);
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('+.3f'))).call(lgAxis);
+});
+</script>

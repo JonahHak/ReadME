@@ -1,0 +1,179 @@
+{
+ "game_id": "2026_13_DAL_SEA",
+ "matchup": "Dallas Cowboys @ Seattle Seahawks",
+ "kickoff_et": "2026-12-07 20:15",
+ "logged_at_utc": "2026-12-08T00:59:27Z",
+ "engine": "v0-houserules (pre-backtest; NFL SNF prompt rules)",
+ "inputs": {
+  "market_spread_home": 6.5,
+  "market_total": 51.5,
+  "ml_home": -263,
+  "ml_away": 217,
+  "market_nv_home": 0.6967,
+  "fund_margin": 2.97,
+  "fund_total": 50.0,
+  "fund_source": "ridge(lambda=8) on 2026 REG margins, nflverse games.csv; total = avg of PF/PA cross",
+  "price_status": "search-reported (DK via NBC/SI/Cleatz: SEA -6.5 -115, o/u 51.5); nflverse close SEA -6, ML -263/+217"
+ },
+ "blended": {
+  "margin_home": 5.26,
+  "total": 50.98,
+  "proj_score": "SEA 28.1 - DAL 22.9"
+ },
+ "gates": {
+  "side_disagreement": 1.24,
+  "side_edge": false,
+  "total_disagreement": 0.52,
+  "total_edge": false
+ },
+ "board": [
+  {
+   "market": "SEA ML",
+   "raw_p": 0.6525,
+   "market_ref_p": 0.6967,
+   "final_p": 0.6613,
+   "fair_american": -195
+  },
+  {
+   "market": "SEA -6.5",
+   "raw_p": 0.4641,
+   "market_ref_p": 0.4997,
+   "final_p": 0.4712,
+   "fair_american": 112
+  },
+  {
+   "market": "DAL +6.5",
+   "raw_p": 0.5359,
+   "market_ref_p": 0.5003,
+   "final_p": 0.5288,
+   "fair_american": -112
+  },
+  {
+   "market": "DAL +10.0",
+   "raw_p": 0.6366,
+   "market_ref_p": 0.602,
+   "final_p": 0.6297,
+   "fair_american": -170
+  },
+  {
+   "market": "DAL +14.0",
+   "raw_p": 0.7414,
+   "market_ref_p": 0.71,
+   "final_p": 0.7351,
+   "fair_american": -278
+  },
+  {
+   "market": "DAL +17.0",
+   "raw_p": 0.8079,
+   "market_ref_p": 0.7816,
+   "final_p": 0.8027,
+   "fair_american": -407
+  },
+  {
+   "market": "DAL +20.0",
+   "raw_p": 0.8633,
+   "market_ref_p": 0.8411,
+   "final_p": 0.8589,
+   "fair_american": -609
+  },
+  {
+   "market": "SEA +3.5 (alt)",
+   "raw_p": 0.7427,
+   "market_ref_p": 0.7716,
+   "final_p": 0.7485,
+   "fair_american": -298
+  },
+  {
+   "market": "Over 51.5",
+   "raw_p": 0.4844,
+   "market_ref_p": 0.5002,
+   "final_p": 0.4876,
+   "fair_american": 105
+  },
+  {
+   "market": "Under 51.5",
+   "raw_p": 0.5156,
+   "market_ref_p": 0.4998,
+   "final_p": 0.5124,
+   "fair_american": -105
+  },
+  {
+   "market": "Over 37.5",
+   "raw_p": 0.8275,
+   "market_ref_p": 0.8338,
+   "final_p": 0.8287,
+   "fair_american": -484
+  },
+  {
+   "market": "Over 40.5",
+   "raw_p": 0.7685,
+   "market_ref_p": 0.7771,
+   "final_p": 0.7703,
+   "fair_american": -335
+  },
+  {
+   "market": "Over 43.5",
+   "raw_p": 0.6997,
+   "market_ref_p": 0.7106,
+   "final_p": 0.7019,
+   "fair_american": -235
+  },
+  {
+   "market": "Under 62.5",
+   "raw_p": 0.7908,
+   "market_ref_p": 0.7762,
+   "final_p": 0.7879,
+   "fair_american": -371
+  },
+  {
+   "market": "Under 65.5",
+   "raw_p": 0.8461,
+   "market_ref_p": 0.8337,
+   "final_p": 0.8436,
+   "fair_american": -540
+  },
+  {
+   "market": "SEA TT o17.5",
+   "raw_p": 0.8606,
+   "market_ref_p": 0.8779,
+   "final_p": 0.864,
+   "fair_american": -635
+  },
+  {
+   "market": "SEA TT o20.5",
+   "raw_p": 0.7814,
+   "market_ref_p": 0.8051,
+   "final_p": 0.7861,
+   "fair_american": -368
+  },
+  {
+   "market": "SEA TT o23.5",
+   "raw_p": 0.6806,
+   "market_ref_p": 0.7111,
+   "final_p": 0.6867,
+   "fair_american": -219
+  },
+  {
+   "market": "DAL TT o13.5",
+   "raw_p": 0.8294,
+   "market_ref_p": 0.8186,
+   "final_p": 0.8272,
+   "fair_american": -479
+  },
+  {
+   "market": "DAL TT o16.5",
+   "raw_p": 0.7411,
+   "market_ref_p": 0.7283,
+   "final_p": 0.7385,
+   "fair_american": -282
+  },
+  {
+   "market": "DAL TT o19.5",
+   "raw_p": 0.6334,
+   "market_ref_p": 0.6195,
+   "final_p": 0.6306,
+   "fair_american": -171
+  }
+ ],
+ "sha256": "96a8a79e1842b4c07e48d07544ff5ca31f2a3b67f4d18e146d7eb91a86186df5"
+}

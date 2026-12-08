@@ -155,3 +155,17 @@ Lineup facts reach the model through the market (the right way per the audit). T
 2. After the game: `grade_game.py <id> --home-score … --away-score …` appends a grade: Brier vs market, board hits, closest component.
 3. Every ~256 graded games: rerun `scripts_run_backtest.py` and `scripts_ablation_calibration.py`. Recalibrate only if ECE > 0.04 or a bucket is off by more than 2 SE. Promote a component only if its walk-forward CI excludes zero.
 4. Start tracking opening-line picks prospectively to test the one open hypothesis.
+
+## 7. Dashboard and final QC audit (Dec 7 2026, pre-kick)
+
+**Dashboard:** https://claude.ai/artifact/QpsFfxAXynwemwhdYZR5bd. Rebuild its data with `python scripts_dashboard_data.py` and the files land in `dashboard/`.
+
+| Check | Result |
+|---|---|
+| Leakage (scrambled future results and EPA leave past outputs bit-identical) | pass (`tests/`, 3 of 3) |
+| Ledger hash chain | `verify()` = True, 5 entries (3 predictions, 2 corrections, all pre-kick) |
+| README numbers vs `reports/*.csv` | every table cross-checked, all match |
+| Fabrication | none. Tonight's market is labelled search-reported. Unavailable data (injury values, DVOA, PFF, tonight's weather) is listed, not invented |
+| Double counting | components enter only as market deviations, and they get zero weight in the final probability |
+| Known limits | one game proves nothing. The live model trails nflfastR `vegas_wp` by 0.002 Brier. The live 50/50 market blend isn't backtested. Opening-line hypothesis is unconfirmed |
+| Post-game | a grading check-in is scheduled after the game, append-only via `grade_game.py` |

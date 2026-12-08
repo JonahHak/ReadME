@@ -169,3 +169,23 @@ Lineup facts reach the model through the market (the right way per the audit). T
 | Double counting | components enter only as market deviations, and they get zero weight in the final probability |
 | Known limits | one game proves nothing. The live model trails nflfastR `vegas_wp` by 0.002 Brier. The live 50/50 market blend isn't backtested. Opening-line hypothesis is unconfirmed |
 | Post-game | a grading check-in is scheduled after the game, append-only via `grade_game.py` |
+
+## 8. Results: DAL @ SEA, final SEA 36 – DAL 10 (graded Dec 8 2026)
+
+Close (nflverse): SEA −5.5, total 50.5, ML −249/+205 (no-vig SEA 68.5%). Margin +26, total 46.
+Sources that agree: nflverse games.csv, AP/CBS, footballdb, PlayoffBlitz.
+
+| Record | SEA win P | Brier (lower is better) | Margin error | Notes |
+|---|---|---|---|---|
+| **v1.1 primary** | 71.5% | **0.0815** | −18.7 | beat the close (0.0991) |
+| v1.0.1 stack | 69.6% | 0.0923 | −18.7 | |
+| v0 house rules | 66.1% | 0.1149 | −20.7 | worst of the three |
+| Market close (no-vig) | 68.5% | 0.0991 | — | |
+
+- **Pregame board:** 16 of 33 lines hit, board Brier 0.223. SEA −6.5 (51%) won, and so did every SEA alt spread. Every DAL cushion lost (DAL +17, P 0.78). The Under 51.5 (50%) hit.
+- **v0 tickets:** SEA TT o20.5 ✔. DAL +17 ✘ (one read, one ticket: 1–1).
+- **Live win probability:** SEA 56.8% at 7–0 (Brier 0.186), then 77.6% at the end of Q1 (Brier 0.050).
+- **Live parlays:** **MAIN (SEA ML + Javonte U59.5 + Charbonnet 75+) ✔** with Javonte at 32 and Charbonnet at 111. Both parlays with Lamb 100+ ✘, because Lamb finished at **99**. SEA ML + Over 51.5 ✘ (46 total, scoreless 3rd quarter).
+- **End-of-Q1 calls:** SEA −6.5 ✔ and SEA TT o27.5 ✔. Over 55.5, DAL +17 and DAL TT o17.5 ✘. The over read (73%) was wrong: Dallas scored zero after the 1st quarter.
+- **Closest component:** Elo (+9.0). The ridge, v0's fundamentals input, was furthest away (+3.0 against an actual +26).
+- **Lesson, not a recalibration:** one game proves nothing. Grades are appended to the ledger (hash-chained, `verify()` = True), and recalibration still waits for 256 graded games.

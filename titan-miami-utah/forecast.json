@@ -1,0 +1,7 @@
+{"game":"Miami (FL) vs Utah, CFP quarterfinal, Fiesta Bowl, 2026-12-30 19:30 ET, neutral","status":"PRE-LOCK, pending final availability check; stands as Lock 2 at 19:15 ET if nothing changes",
+"pick":"Miami","score":{"Miami":31.6,"Utah":29.3},"margin_miami":2.25,"total":60.9,"p_miami":0.55,
+"margin_50":[-8,13],"margin_80":[-18,23],"total_50":[50,71],"total_80":[41,82],"p_overtime":0.04,
+"lock1":{"margin":2.1,"total":62.3,"p_miami":0.554,"time":"2026-12-30 10:09:50 EST"},
+"changes":{"chained prior (margin)":0.1,"expected drives (total)":0.6,"elite-game correction (total)":-2.0,"hand adjustments":0},
+"flip_test":"Dropping games vs FCS teams in all seasons gives Utah by 1.0; not adopted, 90% gain range -0.032..+0.165",
+"players":[{"player":"Darian Mensah","stat":"passing yards","proj":290,"p80":[170,430]},{"player":"Malachi Toney","stat":"receptions","proj":9,"p80":[4,15]},{"player":"Devon Dampier","stat":"passing yards","proj":240,"p80":[140,355]},{"player":"Malachi Toney","stat":"receiving yards","proj":100,"p80":[30,215]},{"player":"Devon Dampier","stat":"rushing yards, sacks subtracted","proj":55,"p80":[10,117]}]}
